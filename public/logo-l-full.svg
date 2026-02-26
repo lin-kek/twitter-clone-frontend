@@ -1,0 +1,24 @@
+<svg width="80" height="80" viewBox="14 10 52 60" xmlns="http://www.w3.org/2000/svg" fill="white" preserveAspectRatio="xMidYMid meet">
+  <path d="
+    M14 10
+    L26 10
+    L26 58
+    L66 58
+    L66 70
+    L14 70
+    Z
+
+    M26 10
+    L34 18
+    L34 58
+    L26 58
+    Z
+
+    M66 58
+    L58 50
+    L18 50
+    L14 54
+    L14 58
+    Z
+  "/>
+</svg>
