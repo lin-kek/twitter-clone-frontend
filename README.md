@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Twitter Clone Frontend
 
-## Getting Started
+Demo frontend for a Twitter/X inspired UI, built with Next.js. It includes auth screens, feed/profile/search/post pages, and uses static/mock data so the UI can be developed without a backend. Everything is structured for an easy swap to a real API.
 
-First, run the development server:
+## Tech stack
+
+- Next.js
+- TypeScript
+- Tailwind
+
+## Implementation notes
+
+- App routes are under `src/app`, split into route groups: `src/app/(auth)` and `src/app/(ui)`.
+- Main static/mock data is centralized in `src/data/user.ts` and `src/data/post.ts`, with shared types in `src/types/user.ts` and `src/types/post.ts`.
+- Multiple pages/components consume this mock data directly.
+- There is no API/service layer yet. Components render typed data directly, which keeps the structure simple to replace with real backend/API calls later.
+- Relative post timestamps are formatted by `src/utils/format-relative.ts`.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+None are required to run the demo. If you add an API later, you'd typically add a base URL (and any secrets) via `.env`.
 
-## Learn More
+`.env*` is already in `.gitignore`.
 
-To learn more about Next.js, take a look at the following resources:
+## Limitations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No backend/API integration (no persistence, fetching, or server-side data storage).
+- Auth forms are UI-only and currently just navigate to `/home`.
+- Create post / edit profile actions are local UI interactions and do not save changes.
+- Dynamic routes like `post/[id]` and `[username]` currently render imported mock data rather than loading by route params.
+- Search reads the `q` query param but displays repeated mock posts instead of real results.
