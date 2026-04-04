@@ -8,9 +8,11 @@ type Props = {
 
 export default function Layout({ children }: Props) {
   return (
-    <main className="min-h-screen flex justify-center mx-auto max-w-7xl">
+    <main className="mx-auto flex min-h-screen max-w-7xl justify-center px-0 xl:px-6">
       <NavSidebar />
-      <section className="flex-1 max-w-lg">{children}</section>
+      <section className="min-w-0 flex-1 max-w-2xl bg-black md:border-x md:border-[var(--border)]">
+        {children}
+      </section>
       <Sidebar />
     </main>
   );

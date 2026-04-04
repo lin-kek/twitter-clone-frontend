@@ -18,10 +18,10 @@ export default function NavItem({ label, icon: Icon, href, active }: Props) {
   return (
     <Link
       href={href}
-      className={`flex items-center gap-6 py-3 ${active || samePage ? "opacity-100" : "opacity-70"} hover:opacity-100`}
+      className={`mb-2 flex items-center gap-4 rounded-2xl px-4 py-3 transition-all ${active || samePage ? "bg-[var(--accent-soft)] text-[var(--text)]" : "text-[var(--muted-soft)] hover:bg-[rgba(255,255,255,0.03)] hover:text-[var(--text)]"}`}
     >
       <Icon className="size-6" />
-      <div className="text-lg">{label}</div>
+      <div className="text-[17px] font-medium">{label}</div>
     </Link>
   );
 }

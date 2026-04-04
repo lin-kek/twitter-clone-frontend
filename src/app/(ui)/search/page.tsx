@@ -1,7 +1,7 @@
 import PostItem from "@/components/post/post-item";
 import GeneralHeader from "@/components/ui/general-header";
 import SearchInput from "@/components/ui/search-input";
-import { post } from "@/data/post";
+import { searchPosts } from "@/data/post";
 import { redirect } from "next/navigation";
 
 type SearchParams = { q?: string };
@@ -20,10 +20,10 @@ export default async function Page({ searchParams }: Props) {
       <GeneralHeader backHref="/">
         <SearchInput defaultValue={q} />
       </GeneralHeader>
-      <div className="border-t-2 border-gray-900">
-        <PostItem post={post} />
-        <PostItem post={post} />
-        <PostItem post={post} />
+      <div>
+        {searchPosts.map((searchPost) => (
+          <PostItem key={searchPost.id} post={searchPost} />
+        ))}
       </div>
     </div>
   );

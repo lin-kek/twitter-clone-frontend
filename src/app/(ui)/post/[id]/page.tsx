@@ -1,22 +1,22 @@
 import CreatePost from "@/components/post/create-post";
 import PostItem from "@/components/post/post-item";
 import GeneralHeader from "@/components/ui/general-header";
-import { answerPost, post } from "@/data/post";
+import { post, postReplies } from "@/data/post";
 
 export default function Page() {
   return (
     <div>
       <GeneralHeader backHref="/">
-        <div className="font-bold text-lg">Back</div>
+        <div className="text-lg font-semibold">Post</div>
       </GeneralHeader>
-      <div className="border-t-2 border-gray-900">
+      <div>
         <PostItem post={post} />
 
-        <div>
-          <CreatePost />
-        </div>
+        <CreatePost />
 
-        <PostItem post={answerPost} hideComments />
+        {postReplies.map((reply) => (
+          <PostItem key={reply.id} post={reply} hideComments />
+        ))}
       </div>
     </div>
   );

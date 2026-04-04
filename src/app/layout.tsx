@@ -19,7 +19,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={rubik.variable}>{children}</body>
+      <body suppressHydrationWarning className={rubik.variable}>
+        {children}
+      </body>
     </html>
   );
 }

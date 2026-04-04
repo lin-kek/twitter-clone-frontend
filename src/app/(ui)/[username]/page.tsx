@@ -11,49 +11,61 @@ export default function Page() {
   return (
     <div>
       <GeneralHeader backHref="/">
-        <div className="font-bold text-lg">{user.name}</div>
-        <div className="text-xs text-gray-500">{user.postCount}</div>
+        <div className="text-lg font-semibold">{user.name}</div>
+        <div className="text-xs text-[var(--muted)]">{user.postCount} posts</div>
       </GeneralHeader>
-      <section className="border-b-2 border-gray-900">
+      <section className="border-b border-[var(--border)]">
         <div
-          className="bg-gray-500 h-28 bg-no-repeat bg-cover bg-center"
+          className="h-40 bg-cover bg-center bg-no-repeat md:h-52"
           style={{ backgroundImage: "url(" + user.cover + ")" }}
-        ></div>
+        />
 
-        <div className="-mt-12 flex justify-between items-end px-6">
+        <div className="-mt-14 flex items-end justify-between px-5 md:px-6">
           <img
             src={user.avatar}
             alt={user.name}
-            className="size-24 rounded-full"
+            className="size-24 rounded-full border-4 border-[#0c1119] object-cover shadow-[0_10px_35px_rgba(0,0,0,0.35)] md:size-28"
           />
           <div className="w-32">
             {currentUser && (
               <Link href={`/${user.username}/edit`}>
-                <Button label="Edit Profile" size="md" />
+                <Button label="Edit Profile" size="md" variant="secondary" />
               </Link>
             )}
             {!currentUser && <Button label="Follow" size="md" />}
           </div>
         </div>
-        <div className="px-6 mt-4">
-          <div className="text-xl font-bold">{user.name}</div>
-          <div className="text-gray-500">@{user.username}</div>
-          <div className="py-5 text-lg text-gray-500">{user.bio}</div>
+        <div className="mt-4 px-5 md:px-6">
+          <div className="text-2xl font-semibold">{user.name}</div>
+          <div className="text-[var(--muted)]">@{user.username}</div>
+          <div className="py-5 text-[16px] leading-7 text-[var(--muted-soft)]">
+            {user.bio}
+          </div>
           {user.link && (
-            <div className="flex gap-2 items-center">
+            <div className="flex items-center gap-2 text-[var(--muted)]">
               <Link2 className="size-5" />
-              <Link href={user.link} target="_blank" className="text-blue-300">
+              <Link
+                href={user.link}
+                target="_blank"
+                className="truncate text-[var(--accent)] hover:underline"
+              >
                 {user.link}
               </Link>
             </div>
           )}
 
           <div className="my-5 flex gap-6">
-            <div className="text-xl text-gray-500">
-              <span className="text-white">99</span> Following
+            <div className="text-base text-[var(--muted)]">
+              <span className="font-semibold text-[var(--text)]">
+                {user.followingCount}
+              </span>{" "}
+              Following
             </div>
-            <div className="text-xl text-gray-500">
-              <span className="text-white">99</span> Followers
+            <div className="text-base text-[var(--muted)]">
+              <span className="font-semibold text-[var(--text)]">
+                {user.followerCount}
+              </span>{" "}
+              Followers
             </div>
           </div>
         </div>

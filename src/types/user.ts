@@ -6,4 +6,7 @@ export type User = {
   bio?: string;
   link?: string;
   postCount?: number;
+  followingCount?: number;
+  followerCount?: number;
+  verified?: boolean;
 };

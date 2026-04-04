@@ -8,15 +8,15 @@ import NavUserProfile from "./nav-user-profile";
 
 export default function NavSidebar() {
   return (
-    <section className="hidden lg:flex flex-col sticky top-0 h-screen w-72 px-3 border-r-2 border-gray-900">
-      <div className="flex-1 mt-6">
+    <section className="sticky top-0 hidden h-screen w-72 flex-col border-r border-[var(--border)] px-4 lg:flex">
+      <div className="mt-6 flex-1">
         <Logo size={24} />
         <nav className="mt-11">
           <NavItem href="/home" icon={House} label="Home" />
           <NavItem href="/profile" icon={User} label="Profile" />
         </nav>
       </div>
-      <div className="mb-6 flex flex-col gap-4">
+      <div className="mb-6 flex flex-col gap-3">
         <NavLogout />
         <NavUserProfile />
       </div>

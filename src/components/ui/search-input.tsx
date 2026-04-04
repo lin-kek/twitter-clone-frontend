@@ -26,7 +26,7 @@ export default function SearchInput({ defaultValue, hideOnSearch }: Props) {
 
   return (
     <Input
-      placeholder="Search"
+      placeholder="Search people and posts"
       icon={Search}
       value={searchInput}
       onChange={(t) => setSearchInput(t)}

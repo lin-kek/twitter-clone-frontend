@@ -35,7 +35,7 @@ export default function CreatePost() {
   }
 
   return (
-    <div className="flex gap-6 px-8 py-6 border-b-2 border-gray-900">
+    <div className="flex gap-4 border-b border-[var(--border)] px-5 py-5 md:px-6">
       <div>
         <img
           src={user.avatar}
@@ -49,14 +49,18 @@ export default function CreatePost() {
           ref={textareaRef}
           value={text}
           onChange={handleChange}
-          placeholder="What is happening?"
+          placeholder="What is happening today?"
           rows={1}
-          className="w-full min-h-14 resize-none outline-none text-lg text-white placeholder:text-gray-500 overflow-hidden"
+          className="min-h-14 w-full resize-none overflow-hidden bg-transparent text-[17px] leading-7 text-[var(--text)] outline-none placeholder:text-[var(--muted)]"
         />
 
-        <div className="flex justify-between items-center mt-2">
-          <div onClick={handleImageUplod} className="cursor-pointer">
-            <Image className="size-6" />
+        <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-4">
+          <div
+            onClick={handleImageUplod}
+            className="flex cursor-pointer items-center gap-2 rounded-full px-3 py-2 text-sm text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
+          >
+            <Image className="size-5" />
+            <span>Photo</span>
           </div>
           <div className="w-28">
             <Button onClick={handleCreatePost} label="Post" size="md" />

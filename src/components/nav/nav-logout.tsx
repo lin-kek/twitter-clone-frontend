@@ -11,10 +11,10 @@ export default function NavLogout() {
   return (
     <div
       onClick={handleClick}
-      className="cursor-pointer flex items-center gap-6 py-3 opacity-50 hover:opacity-100"
+      className="flex cursor-pointer items-center gap-4 rounded-2xl px-4 py-3 text-[var(--muted-soft)] transition-colors hover:bg-[rgba(255,255,255,0.03)] hover:text-[var(--text)]"
     >
       <LogOut className="size-6" />
-      <div className="text-lg">Logout</div>
+      <div className="text-[17px] font-medium">Logout</div>
     </div>
   );
 }

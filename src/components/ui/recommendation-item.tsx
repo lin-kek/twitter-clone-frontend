@@ -17,22 +17,25 @@ export default function RecommendationItem({ user }: Props) {
   }
 
   return (
-    <div className="flex items-center">
-      <div className="size-10 mr-2 rounded-full overflow-hidden">
+    <div className="flex items-center gap-3 rounded-2xl border border-transparent px-3 py-3 transition-colors hover:border-[var(--border)] hover:bg-[rgba(255,255,255,0.02)]">
+      <div className="size-12 overflow-hidden rounded-full">
         <Link href={`/${user.username}`}>
           <img src={user.avatar} alt={user.name} className="size-full" />
         </Link>
       </div>
       <div className="flex-1 overflow-hidden">
-        <Link href={`/${user.username}`} className="block truncate">
+        <Link href={`/${user.username}`} className="block truncate font-medium">
           {user.name}
         </Link>
-        <div className="truncate text-sm text-gray-400">@{user.username}</div>
+        <div className="truncate text-sm text-[var(--muted)]">
+          @{user.username}
+        </div>
       </div>
-      <div className="pl-2 w-20">
+      <div className="w-24 pl-2">
         {!following && (
           <Button label="Follow" onClick={handleFollowButton} size="sm" />
         )}
+        {following && <Button label="Following" size="sm" variant="secondary" />}
       </div>
     </div>
   );
