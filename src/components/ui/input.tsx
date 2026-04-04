@@ -32,27 +32,27 @@ export default function Input({
 
   return (
     <div
-      className={`flex min-h-14 w-full items-center rounded-full border border-[var(--border)] bg-[var(--panel)] transition-colors has-focus:border-[var(--accent)] has-focus:bg-[var(--panel-soft)] ${filled && "bg-[var(--panel-soft)]"}`}
+      className={`flex min-h-14 w-full items-center rounded-full border border-(--border) bg-(--panel) transition-colors as-focus:border-(--accent) has-focus:bg-(--panel-soft) ${filled && "bg-(--panel-soft)"}`}
     >
-      {Icon && <Icon className="ml-4 size-5 text-[var(--muted)]" />}
+      {Icon && <Icon className="ml-4 size-5 text-(--muted)" />}
       <input
         type={password && !showPassword ? "password" : "text"}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange && onChange(e.target.value)}
         onKeyUp={handleKeyUp}
-        className="h-full flex-1 bg-transparent px-4 py-4 text-base text-[var(--text)] outline-none placeholder:text-[var(--muted)]"
+        className="h-full flex-1 bg-transparent px-4 py-4 text-base text-(--text) outline-none placeholder:text-(--muted)"
       />
       {password &&
         (showPassword ? (
           <EyeClosed
             onClick={() => setShowPassword(false)}
-            className="mr-4 size-5 cursor-pointer select-none text-[var(--muted)]"
+            className="mr-4 size-5 cursor-pointer select-none text-(--muted)"
           />
         ) : (
           <Eye
             onClick={() => setShowPassword(true)}
-            className="mr-4 size-5 cursor-pointer select-none text-[var(--muted)]"
+            className="mr-4 size-5 cursor-pointer select-none text-(--muted)"
           />
         ))}
     </div>

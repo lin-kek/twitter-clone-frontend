@@ -12,9 +12,9 @@ export default function Page() {
     <div>
       <GeneralHeader backHref="/">
         <div className="text-lg font-semibold">{user.name}</div>
-        <div className="text-xs text-[var(--muted)]">{user.postCount} posts</div>
+        <div className="text-xs text-(--muted)">{user.postCount} posts</div>
       </GeneralHeader>
-      <section className="border-b border-[var(--border)]">
+      <section className="border-b border-(--border)">
         <div
           className="h-40 bg-cover bg-center bg-no-repeat md:h-52"
           style={{ backgroundImage: "url(" + user.cover + ")" }}
@@ -37,17 +37,17 @@ export default function Page() {
         </div>
         <div className="mt-4 px-5 md:px-6">
           <div className="text-2xl font-semibold">{user.name}</div>
-          <div className="text-[var(--muted)]">@{user.username}</div>
-          <div className="py-5 text-[16px] leading-7 text-[var(--muted-soft)]">
+          <div className="text-(--muted)">@{user.username}</div>
+          <div className="py-5 text-[16px] leading-7 text-(--muted-soft)">
             {user.bio}
           </div>
           {user.link && (
-            <div className="flex items-center gap-2 text-[var(--muted)]">
+            <div className="flex items-center gap-2 text-(--muted)">
               <Link2 className="size-5" />
               <Link
                 href={user.link}
                 target="_blank"
-                className="truncate text-[var(--accent)] hover:underline"
+                className="truncate text-(--accent) hover:underline"
               >
                 {user.link}
               </Link>
@@ -55,14 +55,14 @@ export default function Page() {
           )}
 
           <div className="my-5 flex gap-6">
-            <div className="text-base text-[var(--muted)]">
-              <span className="font-semibold text-[var(--text)]">
+            <div className="text-base text-(--muted)">
+              <span className="font-semibold text-(--text)">
                 {user.followingCount}
               </span>{" "}
               Following
             </div>
-            <div className="text-base text-[var(--muted)]">
-              <span className="font-semibold text-[var(--text)]">
+            <div className="text-base text-(--muted)">
+              <span className="font-semibold text-(--text)">
                 {user.followerCount}
               </span>{" "}
               Followers

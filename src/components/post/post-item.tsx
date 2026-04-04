@@ -19,7 +19,7 @@ export default function PostItem({ post, hideComments }: Props) {
   }
 
   return (
-    <article className="flex gap-3 border-b border-[var(--border)] px-5 py-5 transition-colors hover:bg-[rgba(255,255,255,0.015)] md:px-6">
+    <article className="flex gap-3 border-b border-(--border) px-5 py-5 transition-colors hover:bg-[rgba(255,255,255,0.015)] last:border-b-0 md:px-6">
       <div>
         <Link href={`/${post.user.username}`}>
           <img
@@ -35,29 +35,29 @@ export default function PostItem({ post, hideComments }: Props) {
           <div className="text-[17px] font-semibold">
             <Link href={`/${post.user.username}`}>{post.user.name}</Link>
           </div>
-          <div className="text-sm text-[var(--muted)]">
+          <div className="text-sm text-(--muted)">
             @{post.user.username} · {formatRelativeTime(post.datePosted)}
           </div>
         </div>
 
-        <div className="py-3 text-[16px] leading-7 text-[var(--text)] md:text-[17px]">
+        <div className="py-3 text-[16px] leading-7 text-(--text) md:text-[17px]">
           {post.body}
         </div>
         {post.image && (
-          <div className="w-full overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--panel-strong)]">
+          <div className="w-full overflow-hidden rounded-3xl border `border-(--border) bg-(--panel-strong)">
             <img
               src={post.image}
               alt=""
-              className="h-auto max-h-[420px] w-full object-cover"
+              className="h-auto max-h-105 w-full object-cover"
             />
           </div>
         )}
 
-        <div className="mt-4 flex text-[var(--muted)]">
+        <div className="mt-4 flex text-(--muted)">
           {!hideComments && (
             <div className="flex-1">
               <Link href={`/post/${post.id}`}>
-                <div className="inline-flex items-center gap-2 rounded-full px-3 py-2 transition-colors hover:bg-[rgba(88,166,255,0.08)] hover:text-[var(--accent)]">
+                <div className="inline-flex items-center gap-2 rounded-full px-3 py-2 transition-colors hover:bg-[rgba(88,166,255,0.08)] hover:text-(--accent)">
                   <MessageCircle className="size-5" />
                   <div className="text-sm">{post.commentCount}</div>
                 </div>
@@ -73,7 +73,7 @@ export default function PostItem({ post, hideComments }: Props) {
           <div className="flex-1">
             <div
               onClick={handleLikeButton}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-2 transition-colors hover:bg-[rgba(255,107,129,0.08)] hover:text-[var(--danger)] ${liked ? "text-[var(--danger)]" : ""}`}
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-2 transition-colors hover:bg-[rgba(255,107,129,0.08)] hover:text-(--danger) ${liked ? "text-(--danger)" : ""}`}
             >
               <Heart
                 className="size-5 select-none transition-colors"

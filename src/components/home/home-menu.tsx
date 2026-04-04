@@ -10,14 +10,14 @@ type Props = {
 
 export default function HomeMenu({ closeAction }: Props) {
   return (
-    <div className="fixed inset-0 z-[80] lg:hidden">
+    <div className="fixed inset-0 z-80 lg:hidden">
       <div className="absolute inset-0" />
       <div className="relative flex min-h-screen flex-col p-6 text-white bg-black">
         <div className="flex items-center justify-between">
           <Logo size={32} />
           <div
             onClick={closeAction}
-            className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--panel)]"
+            className="flex size-12 cursor-pointer items-center justify-center rounded-full border border-(--border) bg-(--panel)"
           >
             <X className="size-6" />
           </div>

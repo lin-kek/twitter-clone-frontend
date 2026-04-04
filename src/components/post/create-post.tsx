@@ -51,13 +51,13 @@ export default function CreatePost() {
           onChange={handleChange}
           placeholder="What is happening today?"
           rows={1}
-          className="min-h-14 w-full resize-none overflow-hidden bg-transparent text-[17px] leading-7 text-[var(--text)] outline-none placeholder:text-[var(--muted)]"
+          className="min-h-14 w-full resize-none overflow-hidden bg-transparent text-[17px] leading-7 text-(--text) outline-none placeholder:text-(--muted)"
         />
 
-        <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-4">
+        <div className="mt-4 flex items-center justify-between border-t border-(--border) pt-4">
           <div
             onClick={handleImageUplod}
-            className="flex cursor-pointer items-center gap-2 rounded-full px-3 py-2 text-sm text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
+            className="flex cursor-pointer items-center gap-2 rounded-full px-3 py-2 text-sm text-(--accent) transition-colors hover:bg-(--accent-soft)"
           >
             <Image className="size-5" />
             <span>Photo</span>
