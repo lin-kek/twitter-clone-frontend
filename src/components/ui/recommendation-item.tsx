@@ -35,7 +35,9 @@ export default function RecommendationItem({ user }: Props) {
         {!following && (
           <Button label="Follow" onClick={handleFollowButton} size="sm" />
         )}
-        {following && <Button label="Following" size="sm" variant="secondary" />}
+        {following && (
+          <Button label="Following" size="sm" variant="secondary" />
+        )}
       </div>
     </div>
   );
