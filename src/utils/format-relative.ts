@@ -1,4 +1,10 @@
 const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+const absoluteDateFormatter = new Intl.DateTimeFormat("en", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 export function formatRelativeTime(date: Date) {
   const now = new Date();
@@ -27,4 +33,8 @@ export function formatRelativeTime(date: Date) {
   }
 
   return "now";
+}
+
+export function formatStablePostDate(date: Date) {
+  return absoluteDateFormatter.format(date);
 }

@@ -1,10 +1,13 @@
 "use client";
 
 import { Post } from "@/types/post";
-import { formatRelativeTime } from "@/utils/format-relative";
+import {
+  formatRelativeTime,
+  formatStablePostDate,
+} from "@/utils/format-relative";
 import { Heart, MessageCircle, Repeat2 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Props = {
   post: Post;
@@ -13,10 +16,17 @@ type Props = {
 
 export default function PostItem({ post, hideComments }: Props) {
   const [liked, setLiked] = useState(post.liked);
+  const [timestampLabel, setTimestampLabel] = useState(() =>
+    formatStablePostDate(post.datePosted),
+  );
 
   function handleLikeButton() {
     setLiked(!liked);
   }
+
+  useEffect(() => {
+    setTimestampLabel(formatRelativeTime(post.datePosted));
+  }, [post.datePosted]);
 
   return (
     <article className="flex gap-3 border-b border-(--border) px-5 py-5 transition-colors hover:bg-[rgba(255,255,255,0.015)] last:border-b-0 md:px-6">
@@ -36,7 +46,7 @@ export default function PostItem({ post, hideComments }: Props) {
             <Link href={`/${post.user.username}`}>{post.user.name}</Link>
           </div>
           <div className="text-sm text-(--muted)">
-            @{post.user.username} · {formatRelativeTime(post.datePosted)}
+            @{post.user.username} {" - "} {timestampLabel}
           </div>
         </div>
 
@@ -44,7 +54,7 @@ export default function PostItem({ post, hideComments }: Props) {
           {post.body}
         </div>
         {post.image && (
-          <div className="w-full overflow-hidden rounded-3xl border `border-(--border) bg-(--panel-strong)">
+          <div className="w-full overflow-hidden rounded-3xl border border-(--border) bg-(--panel-strong)">
             <img
               src={post.image}
               alt=""
